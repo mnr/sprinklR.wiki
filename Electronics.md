@@ -1,5 +1,8 @@
 This system is driven by a Raspberry Pi Zero, controlling two relays, which in turn control the irrigation valves.
 
+The plastic cover can be removed by simply pulling it away from the base. It is only held in place by a gasket. 
+![Front of Electronics](photos/electronicsFront.jpg){width="313"} ![Rear of electronics](photos/electronicsRear.jpg){width="309"}
+
 ## Raspberry Pi Zero
 
 ![](https://images.prismic.io/rpf-products/656a14be-ba7e-476d-94ff-3dba02c4050e_Pi%20ZERO%20Angle%201.jpg)
@@ -22,10 +25,38 @@ SUPPORT_URL="http://www.raspbian.org/RaspbianForums"
 BUG_REPORT_URL="http://www.raspbian.org/RaspbianBugs"
 ```
 
-It's a raspberry pi zero wh
+Power for the Raspberry Pi comes from the phone charger plugged into the panel outlet.
 
-![Front of Electronics](photos/electronicsFront.jpg){width="313"}
+## Raspberry Pi GPIO
 
-![Rear of electronics](photos/electronicsRear.jpg){width="309"}
+| Board Pin | Color  | Function                       |
+|:---------:|:------:|--------------------------------|
+|     2     |  red   | 5vdc to zone 1 relay           |
+|     4     |  red   | 5vdc to zone 2 relay           |
+|     6     | black  | GND to zone 2 relay            |
+|     9     | black  | GND to zone 1 relay            |
+|    11     | white  | signal to zone 1 relay         |
+|    13     | white  | signal to zone 2 relay         |
+|    15     | yellow | manual switch zone 1           |
+|    17     | black  | 3.3vdc to manual switch common |
+|    19     |  blue  | manual switch zone 2           |
 
--   There is a small switch below the relays. The Raspberry Pi checks it every minute. Flip it "up" to turn on zone one. Center is automatic. Flip it "down" to turn on zone two. You will not see an immediate response - it is checked every minute. This is intended for checking the irrigation lines for leaks.
+: GPIO Pinout
+
+Refer to [pinout.xyz](https://pinout.xyz/) for a complete description of Raspberry Pi GPIO
+
+## Relays
+
+There are two relays - [Adafruit](https://www.adafruit.com/product/4409) STEMMA Non-Latching Mini Relay.
+
+![](https://cdn-shop.adafruit.com/970x728/4409-09.jpg)
+
+| Common (COM)           | Normally Open (NO)                 | Normally Closed (NC) |
+|---------------------|-------------------------------|--------------------|
+| 24vac from transformer | Zone 1 or Zone 2 irrigation valves | Not used             |
+
+: Relay
+
+## Manual Zone Switch
+
+There is a small switch below the relays. The Raspberry Pi checks it every minute. Flip it "up" to turn on zone one. Center is automatic. Flip it "down" to turn on zone two. You will not see an immediate response - it is checked every minute. This is intended for checking the irrigation lines for leaks.
