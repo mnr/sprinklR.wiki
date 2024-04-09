@@ -6,11 +6,11 @@ In brief, here is what you are looking at:
 
 -   The [controller](Electronics) is a Raspberry Pi Zero, controlling two relays, which control power for the irrigation valves
 
-    -   There is a small switch below the relays. The Raspberry Pi checks it every minute. Flip it "up" to turn on zone one. Center is automatic. Flip it "down" to turn on zone two. You will not see an immediate response - it is checked every minute. This is intended for checking the irrigation lines for leaks.
-
 -   The [code](Code) to run the project is written in R and present in this github repository
 
 -   The [irrigation](Plumbing) valves are standard lawn watering valves, available from Home Depot or other hardware store.
+
+-   Weather Statistics are downloaded from [open-meteo](https://open-meteo.com/).
 
 I've broken this out into separate pages for more detail.
 
