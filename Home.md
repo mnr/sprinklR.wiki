@@ -2,7 +2,7 @@ This wiki collects everything I know about the irrigation system I built for 180
 
 In brief, here is what you are looking at:
 
--   The power box provides two voltages: 5vdc for the electronics and 24vac for the irrigation valves
+-   The [power box](Electrical.md) provides two voltages: 5vdc for the electronics and 24vac for the irrigation valves
 
 -   The controller is a Raspberry Pi Zero, controlling two relays, which control power for the irrigation valves
 
