@@ -1,7 +1,16 @@
 This system is driven by a Raspberry Pi Zero, controlling two relays, which in turn control the irrigation valves.
 
-The plastic cover can be removed by simply pulling it away from the base. It is only held in place by a gasket. 
-![Front of Electronics](photos/electronicsFront.jpg){width="313"} ![Rear of electronics](photos/electronicsRear.jpg){width="309"}
+The plastic cover can be removed by simply pulling it away from the base. It is only held in place by a gasket.
+
+## Backside of controller
+
+Showing relays and manual switch
+
+## ![Front of Electronics](photos/electronicsFront.jpg) Frontside of controller
+
+Showing the Raspberry Pi
+
+![Rear of electronics](photos/electronicsRear.jpg)
 
 ## Raspberry Pi Zero
 
@@ -9,7 +18,7 @@ The plastic cover can be removed by simply pulling it away from the base. It is 
 
 I used a Raspberry Pi Zero WH, which is the lowest power & price model of the Raspberry Pi. It has on board wireless.
 
-You can talk to it with ssh. Get on the local network, open a terminal, and use `ssh mnr@10.0.0.252`. Password is "rnm" - obviously low security.
+Talk to it with ssh. Get on the local network, open a terminal, and use `ssh mnr@10.0.0.252`. Password is "rnm" - obviously low security.
 
 ```{bash}
 mnr@raspberrypi:~ $ cat /etc/os-release
@@ -41,8 +50,6 @@ Power for the Raspberry Pi comes from the phone charger plugged into the panel o
 |    17     | black  | 3.3vdc to manual switch common |
 |    19     |  blue  | manual switch zone 2           |
 
-: GPIO Pinout
-
 Refer to [pinout.xyz](https://pinout.xyz/) for a complete description of Raspberry Pi GPIO
 
 ## Relays
@@ -55,8 +62,6 @@ There are two relays - [Adafruit](https://www.adafruit.com/product/4409) STEMMA 
 |---------------------|-------------------------------|--------------------|
 | 24vac from transformer | Zone 1 or Zone 2 irrigation valves | Not used             |
 
-: Relay
-
 ## Manual Zone Switch
 
-There is a small switch below the relays. The Raspberry Pi checks it every minute. Flip it "up" to turn on zone one. Center is automatic. Flip it "down" to turn on zone two. You will not see an immediate response - it is checked every minute. This is intended for checking the irrigation lines for leaks.
+There is a small switch below the relays. Flip it "up" to turn on zone two. Center is automatic. Flip it "down" to turn on zone one. You **will not** see an immediate response - the Raspberry Pi samples it every minute. This switch is intended for checking the irrigation lines for leaks.
