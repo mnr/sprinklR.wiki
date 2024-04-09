@@ -1,0 +1,1 @@
+It's running linux. Code is written in R
