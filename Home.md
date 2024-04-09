@@ -10,6 +10,8 @@ In brief, here is what you are looking at:
 
 -   The [irrigation](Plumbing) valves are standard lawn watering valves, available from Home Depot or other hardware store.
 
+-   There is a status [dashboard](Dashboard).
+
 -   Weather Statistics are downloaded from [open-meteo](https://open-meteo.com/).
 
 I've broken this out into separate pages for more detail.
