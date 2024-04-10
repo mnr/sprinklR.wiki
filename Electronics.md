@@ -1,3 +1,5 @@
+# Electronics
+
 This system is driven by a Raspberry Pi Zero, controlling two relays, which in turn control the irrigation valves.
 
 The plastic cover can be removed by simply pulling it away from the base. It is only held in place by a gasket.
@@ -54,7 +56,7 @@ Refer to [pinout.xyz](https://pinout.xyz/) for a complete description of Raspber
 
 ## [Relays](#relayAnchor)
 
-There are two relays - [Adafruit](https://www.adafruit.com/product/4409) STEMMA Non-Latching Mini Relay.
+There are two relays - [Adafruit](https://www.adafruit.com/product/4409) STEMMA Non-Latching Mini Relay. These control the 24vac voltage to the irrigation valves.
 
 ![](https://cdn-shop.adafruit.com/970x728/4409-09.jpg)
 
