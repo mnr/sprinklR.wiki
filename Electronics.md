@@ -59,7 +59,7 @@ There are two relays - [Adafruit](https://www.adafruit.com/product/4409) STEMMA 
 ![](https://cdn-shop.adafruit.com/970x728/4409-09.jpg)
 
 | Common (COM)           | Normally Open (NO)                 | Normally Closed (NC) |
-|---------------------|-------------------------------|--------------------|
+|------------------------|------------------------------------|----------------------|
 | 24vac from transformer | Zone 1 or Zone 2 irrigation valves | Not used             |
 
 ## Manual Zone Switch
