@@ -52,14 +52,14 @@ Power for the Raspberry Pi comes from the phone charger plugged into the panel o
 
 Refer to [pinout.xyz](https://pinout.xyz/) for a complete description of Raspberry Pi GPIO
 
-## Relays
+## [Relays](#relayAnchor)
 
 There are two relays - [Adafruit](https://www.adafruit.com/product/4409) STEMMA Non-Latching Mini Relay.
 
 ![](https://cdn-shop.adafruit.com/970x728/4409-09.jpg)
 
 | Common (COM)           | Normally Open (NO)                 | Normally Closed (NC) |
-|------------------------|------------------------------------|----------------------|
+|---------------------|-------------------------------|--------------------|
 | 24vac from transformer | Zone 1 or Zone 2 irrigation valves | Not used             |
 
 ## Manual Zone Switch
