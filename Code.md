@@ -53,7 +53,7 @@ send_heartbeat(waterByZone)
 
 ## manualIrrigation.R
 
-cron runs this script every minute.
+cron runs this script every minute. It handles the request to manually turn on/off zone 1 or zone 2
 
 ```{r}
 # Handle a request for manual irrigation
