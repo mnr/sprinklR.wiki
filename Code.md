@@ -1,3 +1,19 @@
+# Code
+
+This system is mainly written in R. That's the language I'm most comfortable with, so deal with it.
+
+## R
+
+You'll need to install R on the Raspberry Pi for any of this to work. Use instructions found at [R4pi.org](https://r4pi.org/)
+
+You'll also need to install the sprinklR package:
+
+```{r}
+# log into the RPi with ssh: ssh mnr@10.0.0.252
+# start R: R
+devtools::install_github("mnr/sprinklR")
+```
+
 ## cron
 
 `cron` is a linux system command that runs specified programs at specified times. This irrigation system all starts with cron.
