@@ -15,3 +15,6 @@ The flow constrictor also has a filter. This needs to be unscrewed and cleaned o
 Water feeds into both irrigation valves. I've used inline valves available from any hardware store with irrigation supplies. These require 24vac to open.
 
 ![](photos/inlineIrrigationValve.jpg)
+
+Outside, you can see the connections to the irrigation runs. 
+
