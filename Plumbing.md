@@ -16,5 +16,4 @@ Water feeds into both irrigation valves. I've used inline valves available from 
 
 ![](photos/inlineIrrigationValve.jpg)
 
-Outside, you can see the connections to the irrigation runs. 
-
+Outside, you can see the connections to the irrigation runs.
