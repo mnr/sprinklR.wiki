@@ -2,6 +2,19 @@
 
 This system is mainly written in R. That's the language I'm most comfortable with, so deal with it.
 
+## Log on
+
+Log on to the Raspberry Pi with ssh. You'll find the current address by looking at Dashboard::Status::I am ([Maybe this link works](https://niemannross.shinyapps.io/sprinklR_shiny/_w_445cfbd6/#tab-4686-3))
+
+Get onto the local network, then open a terminal window. A typical log-in looks like this:
+
+``` bash
+mnr@Marks-MacBook-Pro ~ % ssh mnr@10.0.0.252
+mnr@10.0.0.252's password: 
+```
+
+The password (last I checked) is "rnm"
+
 ## R
 
 You'll need to install R on the Raspberry Pi for any of this to work. Use instructions found at [R4pi.org](https://r4pi.org/)
