@@ -4,6 +4,10 @@ This system is driven by a Raspberry Pi Zero, controlling two relays, which in t
 
 The plastic cover can be removed by simply pulling it away from the base. It is only held in place by a gasket.
 
+## Log on
+
+To log on to the Raspberry Pi, refer to the section in [Code](Code).
+
 ## Backside of controller
 
 Showing relays and manual switch
