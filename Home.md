@@ -14,6 +14,8 @@ In brief, here is what you are looking at:
 
 -   Weather Statistics are downloaded from [open-meteo](https://open-meteo.com/).
 
+-   I was [interviewed](magpi) by MagPi Magazine.
+
 I've broken this out into separate pages for more detail.
 
 Mark Niemann-Ross Spring 2024
