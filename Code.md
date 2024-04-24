@@ -43,41 +43,68 @@ cron runs this script every day at 18:00. The code for all subroutines can be fo
 
 ```{r}
 # startup script. Runs at boot
-# devtools::install_github("mnr/sprinklR")
-# devtools::install_github("mnr/rpigpior")
 
+# install.packages("httr2")
+# install.packages("devtools")
+
+# library(devtools)
 library(httr2)
 library(sprinklR)
 library(rpigpior)
 
+sinkFile <- file("/home/mnr/sprinklR/sprinklR_log.txt", open = "at")
+
+sink(file = sinkFile,
+     append = TRUE,
+     type = "message"
+     )
+
+sink(file = sinkFile,
+     append = TRUE,
+     type = "output"
+     )
+
+logStatus <- function(theMessage) {
+  print(paste(date(), theMessage))
+}
+
+logStatus("start of run")
+
 yearDay <- as.POSIXlt(Sys.Date())$yday + 1
 
-# retrieve zone watering matrix
-waterByZone <- readRDS("sprinklR/waterByZone.RDS") 
+# create_waterByZone() #create a fresh copy of this matrix
 
-# update with current forecasts
-waterByZone <- update_waterbyzone(waterByZone, yearDay) 
+waterByZone <- readRDS("/home/mnr/sprinklR/waterByZone.RDS") # retrieve zone watering matrix
 
-# Calculate needed irrigation
+waterByZone <- update_waterbyzone(waterByZone, yearDay) # update with current forecasts
+
+# Calculate needed irrigation ---------------------------------------------
 waterByZone <- howMuchToWater(waterByZone,yearDay)
 
 # Trigger irrigation ------------------------------------------------------
 
 # water in front
+logStatus("Start of front zone water")
 waterFrontSeconds <- conv_mm_to_duration(waterByZone["wateredInFront",yearDay])
 irrigate(1, waterFrontSeconds) # turn on front yard
 waterByZone["secondsWateredInFront", yearDay] <- waterFrontSeconds
 
 # water in rear
+logStatus("Start of rear zone water")
 waterRearSeconds <- conv_mm_to_duration(waterByZone["wateredInRear",yearDay])
 irrigate(2, waterRearSeconds) # turn on back yard
 waterByZone["secondsWateredInRear", yearDay] <- waterRearSeconds
 
 # save all of these calculations
-saveRDS(waterByZone, "sprinklR/waterByZone.RDS")
+saveRDS(waterByZone, "/home/mnr/sprinklR/waterByZone.RDS")
 
 # Send a heartbeat --------------------------------------------------------
+
 send_heartbeat(waterByZone)
+
+logStatus("end of run")
+sink()
+
 ```
 
 ## manualIrrigation.R
@@ -117,18 +144,23 @@ This is located at <http://niemannross.com/sprinklR/heartbeat.php> and is called
   // Takes raw data from the request
   $json = file_get_contents('php://input');
 
-  // add dateTime to json
-  $json_tmp = json_decode($json, true) ;
-  $json_tmp['modified'] = date("Y-m-d H:i:s") ;
-  $json = json_encode($json_tmp) ;
+  // check for valid json input
+  if (isset($json['wbz_rainfall'])) {
 
-  // save to a local file
-  $fp = fopen("heartbeat_data.json", "w") ;
-  fwrite($fp, $json) ;
-  fclose($fp);
+    // add dateTime to json
+    $json_tmp = json_decode($json, true) ;
+    $json_tmp['modified'] = date("Y-m-d H:i:s") ;
+    $json = json_encode($json_tmp) ;
+
+    // save to a local file
+    $fp = fopen("heartbeat_data.json", "w") ;
+    fwrite($fp, $json) ;
+    fclose($fp);
+  }
 
   exit();
 ?>
+
 
 
 ```
