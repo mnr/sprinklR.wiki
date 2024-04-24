@@ -22,7 +22,11 @@ Or… You can use your knowledge of raspberry pi and the assortment of parts in 
 
 I chose a Raspberry Pi for three reasons:
 
-I need internet connectivity if I am going to look up weather reports. My preferred language is R, which I can run from a linux operating system, but not from micropython or C I have several Raspberry Pi’s gathering dust in my office. I should use them. I am using a Raspberry Pi Zero WH. The wireless makes it easy to connect to the internet and the headers provide a convenient way to connect relays and buttons.
+1.  I need internet connectivity if I am going to look up weather reports.
+
+2.  My preferred language is R, which I can run from a linux operating system, but not from micropython or C
+
+3.  I have several Raspberry Pi’s gathering dust in my office. I should use them. I am using a Raspberry Pi Zero WH. The wireless makes it easy to connect to the internet and the headers provide a convenient way to connect relays and buttons.
 
 *Please tell us about any other Raspberry Pi projects you’ve designed or ones that inspired this one.*
 
@@ -32,7 +36,17 @@ I’ve taught the LinkedIn Learning Raspberry Pi Essentials course and designed 
 
 This project requires a mix of a lot of parts:
 
-The Raspberry Pi controller Designing the logic to convert the desired amount of water balanced against rainfall (measured in inches) into seconds to hold the valves open to deliver irrigation water (measured in gallons per hour) Programming the logic in R Controlling relays to control the voltage required by the irrigation valves Plumbing the flow of water from house lines through irrigation valves and out to the drip irrigation system Is the design based on an existing project or did you have to design and create some or all the parts yourself?
+-   The Raspberry Pi controller
+
+-   Designing the logic to convert the desired amount of water balanced against rainfall (measured in inches) into seconds to hold the valves open to deliver irrigation water (measured in gallons per hour)
+
+-   Programming the logic in R
+
+-   Controlling relays to control the voltage required by the irrigation valves
+
+-   Plumbing the flow of water from house lines through irrigation valves and out to the drip irrigation system
+
+*Is the design based on an existing project or did you have to design and create some or all the parts yourself?*
 
 Entirely my own making. No plans needed, but there is a bit of experimentation required. Prior knowledge of plumbing and electronics is helpful.
 
@@ -46,17 +60,9 @@ I’ve documented the existing tool at <https://github.com/mnr/sprinklR/wiki> . 
 
 There is a dashboard showing performance at <https://niemannross.com/sprinklR>
 
-This photo shows the development board. It’s just a piece of scrap wood with components temporarily screwed in place. At the top is the power for Raspberry Pi and irrigation valves. In the middle is the Raspberry Pi Zero, below that is the two servos used to control the irrigation voltage, and below that is the irrigation valves.
+The development board is just a piece of scrap wood with components temporarily screwed in place.
 
-A jumble of electronics on a wood board There isn’t any water connected to the system at this point – I’m only trying to test the electronics and develop and test the code. In particular, I’m trying to see if the software & hardware are providing realistic results. I don’t want to give it access to my water bill until I’ve reality checked its performance.
-
-Here is an overall picture of the three parts. Left: Irrigation valves and plumbing, Center: Raspberry Pi and relays, Right: power.
-
-Notice I’ve moved the project to a larger and more formal board. This shape was more suited to the layout of the parts. I wanted the plumbing to be physically below power and the Raspberry Pi in case there was a leak.
-
-This is a closeup of the raspberry pi. I’ve housed this in a mason craft food preservation container. Costs about \$3 and is waterproof – hopefully something I don’t need.
-
-The base of the container is attached to the board chassis and has a hole to allow feeding wires through a notch in the base and up to the RPi. Access is by pulling off the jar – it’s held on by a gasket. Because the RPi Zero uses so little energy, cooling is not a problem.
+There isn’t any water connected to the system at this point – I’m only trying to test the electronics and develop and test the code. In particular, I’m trying to see if the software & hardware are providing realistic results. I don’t want to give it access to my water bill until I’ve reality checked its performance.
 
 *Did you have to go through several iterations in order to get it just right and what did you have to tweak, if so?*
 
@@ -78,19 +84,25 @@ R for the Raspberry Pi family of computers: <https://r4pi.org/>
 
 *How much did it cost to build and how long did it take? Are there any significant running costs? Were there any particular challenges or unexpected hurdles?*
 
-Raspberry Pi Zero WH: \$10? Relays: \$7 x 2 = \$14 Irrigation Valves: \$15 apiece Random PVC: \$25? Power box, transformer, assorted parts: \$25 How has using Raspberry Pi been beneficial to the project?
+-   Raspberry Pi Zero WH: \$10?
+
+-   Relays: \$7 x 2 = \$14
+
+-   Irrigation Valves: \$15 apiece
+
+-   Random PVC: \$25?
+
+-   Power box, transformer, assorted parts: \$25
+
+-   I salvage components from obsolete electronics. I cannibalized an old power supply for wire and screws. A burned out surge protector provided me with a power cord.
+
+*How has using Raspberry Pi been beneficial to the project?*
 
 I wouldn’t have attempted this unless I was familiar with Raspberry Pi
-
-*How else do you think the ideas in the project could be used (if at all)?*
 
 *What advice would you give to someone who wanted to embark on a similar project?*
 
 Think in small steps. Know where you are heading, but build the easy stuff first, then build up in complexity.
-
-*What hardware will readers need if they want to make their own?*
-
-*Do you plan to do more with this project/with Raspberry Pi?*
 
 *Finally, please tell us five fun/interesting facts about you or the project.*
 
