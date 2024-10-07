@@ -2,6 +2,8 @@ This wiki collects everything I know about the irrigation system I built for 180
 
 In brief, here is what you are looking at:
 
+-   Here are instructions to [change the watering schedule](editWaterByZone).
+
 -   The [power box](Electrical) provides two voltages: 5vdc for the electronics and 24vac for the irrigation valves
 
 -   The [controller](Electronics) is a Raspberry Pi Zero, controlling two relays, which control power for the irrigation valves
