@@ -139,3 +139,5 @@ mnr@raspberrypi:~/sprinklR $ Rscript R/create_waterByZone.R
 ```
 
 You'll see a slight pause and, if all goes well, no errors. Congratulations, you've updated the watering schedule.
+
+*Unfortunately*, the [dashboard](Dashboard) won't be updated until the next time the system runs. Check back tomorrow.
