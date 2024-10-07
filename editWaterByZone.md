@@ -132,4 +132,10 @@ Edit these values (carefully) then save your work.
 
 ### Run this function
 
-ddd
+After making these changes, you are ready to update the data used by the irrigation system.
+
+``` bash
+mnr@raspberrypi:~/sprinklR $ Rscript R/create_waterByZone.R 
+```
+
+You'll see a slight pause and, if all goes well, no errors. Congratulations, you've updated the watering schedule.
