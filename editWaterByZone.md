@@ -4,79 +4,39 @@ This system uses a file named `waterByZone.RDS` to determine when to water and b
 
 1.  Log onto the Raspberry Pi. You'll find instructions on the [code page](code).
 
-2.  You'll need to be working in the same directory as `waterByZone.RDS`
+2.  I assume you are working in the `sprinklR` directory. For example:
 
-```         
-mnr@raspberrypi:~ $ cd sprinklR/R/
+``` bash
+mnr@raspberrypi:~/sprinklR $ pwd
+/home/mnr/sprinklR
 ```
 
-3.  Use a text editor (nano is a good choice) to edit `update_waterbyzone.R`
+3.  Use a text editor (nano is a good choice) to edit `R/edit_waterbyzone.R`. **Do Not Change** `update_waterbyzone.R` !! This is used by the main routine to add daily updates to waterByZone.
 
 ```         
-mnr@raspberrypi:~ $ nano create_waterByZone.R
+mnr@raspberrypi:~ $ nano update_waterByZone.R
 ```
 
 3.  This will display the following code (I've removed the roxygen notes):
 
 ``` r
 
-create_waterByZone <- function(forceWrite = TRUE) {
-  if (forceWrite) {
+edit_waterByZone <- function(waterByZone) {
     # calculate last and first frost
     last_frost <- as.POSIXlt("2024-03-15")$yday + 1 # March 15
-    first_frost <- as.POSIXlt("2024-10-06")$yday + 1 # October 6
+    first_frost <- as.POSIXlt("2024-10-01")$yday + 1 # October 1
 
     # how much to water in each zone
     mmWaterPerWeek <-  25.4 # one inch per week = 25.4 mm
-    irrigateVector <- c(rep(0, last_frost),
+    waterByZone["neededInFront",] <- c(rep(0, last_frost),
                         rep_len(c(0,0,mmWaterPerWeek/2,0,mmWaterPerWeek/2,0,0), first_frost - last_frost),
                         rep(0, 366 - first_frost))
+    waterByZone["neededInRear",] <- c(rep(0, last_frost),
+                                rep_len(c(0,mmWaterPerWeek/2,0,0,0,mmWaterPerWeek/2,0), first_frost - last_frost),
+                                rep(0, 366 - first_frost))
 
-    # preserve rainfall history if it exists -------
-    # does waterByZone already exist?
-    if (file.exists("waterByZone.RDS")) {
-      # if yes, load it in.
-      waterByZone <- readRDS("waterByZone.RDS")
-      rainfallVector <- waterByZone["rainfall",] # retrieve rainfall
-      secondsWateredFront <- waterByZone["secondsWateredInFront",]
-      secondsWateredRear <- waterByZone["secondsWateredInRear",] # retrieve seconds watered front and rear
-    } else {
-    # if no, define rainfallVector, seconds watered
-    rainfallVector <- c(rep(0, 366))
-    secondsWateredFront <- rep(0,366)
-    secondsWateredRear <- rep(0,366)
-    }
-
-    waterByZone <- matrix(
-      data = c(
-        rainfallVector,
-        irrigateVector,
-        irrigateVector,
-        c(rep(0, 366)),
-        c(rep(0, 366)),
-        secondsWateredFront,
-        secondsWateredRear,
-        c(rep(0,366))
-      ),
-      byrow = TRUE,
-      nrow = 7,
-      dimnames = list(
-        c(
-          "rainfall",
-          "neededInFront",
-          "neededInRear",
-          "wateredInFront",
-          "wateredInRear",
-          "secondsWateredInFront",
-          "secondsWateredInRear",
-          "evapotranspiration"
-        )
-      )
-    )
-
-    saveRDS(waterByZone, "waterByZone.RDS")
+    return(waterByZone)
   }
-}
 ```
 
 ### Frost Dates
@@ -103,18 +63,18 @@ This is controlled by the following lines of code. The units are millimeters of 
 ``` r
     # how much to water in each zone
     mmWaterPerWeek <-  25.4 # one inch per week = 25.4 mm
-    desiredIrrigationFront <- c(rep(0, last_frost),
+    waterByZone["neededInFront",] <- c(rep(0, last_frost),
                         rep_len(c(0,0,mmWaterPerWeek/2,0,mmWaterPerWeek/2,0,0), 
                                 first_frost - last_frost),
                         rep(0, 366 - first_frost))
     
-    desiredIrrigationRear <- c(rep(0, last_frost),
+    waterByZone["neededInRear",] <- c(rep(0, last_frost),
                         rep_len(c(0,mmWaterPerWeek/2,0,0,0,mmWaterPerWeek/2,0), 
                                 first_frost - last_frost),
                         rep(0, 366 - first_frost))
 ```
 
-`desiredIrrigationFront` and `desiredIrrigationRear` are vectors with a length of 366. This provides one value for every day of the year, including leap year. If you are going to mess with these values, it is important to respect that length or the update will break.
+`waterByZone["neededInRear",]` and `waterByZone["neededInRear",]` are vectors with a length of 366. This provides one value for every day of the year, including leap year. If you are going to mess with these values, it is important to respect that length or the update will break.
 
 You can use any method to define those 366 days. My code breaks the vector into three concatenated sections:
 
@@ -130,14 +90,43 @@ You can use any method to define those 366 days. My code breaks the vector into 
 
 Edit these values (carefully) then save your work.
 
-### Run this function
+### Apply the changes
 
 After making these changes, you are ready to update the data used by the irrigation system.
 
 ``` bash
-mnr@raspberrypi:~/sprinklR $ Rscript R/create_waterByZone.R 
+mnr@raspberrypi:~/sprinklR $ R
+R version 4.3.1 (2023-06-16) -- "Beagle Scouts"
+# ... R startup message removed
+
+> source("R/edit_waterByZone.R")
+> wbz <- readRDS("waterByZone.RDS")
+> wbz # this will display the current waterByZone matrix
+
+# Check to see if your edits are correct
+> edit_waterByZone(wbz)
+# You'll see a slight pause and, if all goes well, no errors.
+# if all is good, apply the changes
+> wbz <- edit_waterByZone(wbz)
+> saveRDS(wbz,"/home/mnr/sprinklR/waterByZone.RDS")
+> q()
+Save workspace image? [y/n/c]: n
+mnr@raspberrypi:~/sprinklR $
 ```
 
-You'll see a slight pause and, if all goes well, no errors. Congratulations, you've updated the watering schedule.
+You can check to make sure `waterByZone.RDS` has been updated with today's date.
+
+``` bash
+mnr@raspberrypi:~/sprinklR $ ls -al
+total 132
+drwxr-xr-x 6 mnr mnr  4096 Oct 12 11:57 .
+drwxr-xr-x 8 mnr mnr  4096 Apr 24 22:15 ..
+-rw-r--r-- 1 mnr mnr  3794 Oct 12 11:54 create_waterByZone.Rout
+...
+-rw-rw-rw- 1 mnr mnr  2914 Oct 12 12:28 waterByZone.RDS
+mnr@raspberrypi:~/sprinklR $ 
+```
+
+Congratulations, you've updated the watering schedule.
 
 *Unfortunately*, the [dashboard](Dashboard) won't be updated until the next time the system runs. Check back tomorrow.
