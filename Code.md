@@ -1,10 +1,12 @@
-# Code
+# How this works: the code
 
 This system is mainly written in R. That's the language I'm most comfortable with, so deal with it.
 
 ## Log on
 
-Log on to the Raspberry Pi with ssh. You'll find the current address by looking at Dashboard::Status::I am ([Maybe this link works](https://niemannross.shinyapps.io/sprinklR_shiny/_w_445cfbd6/#tab-4686-3))
+Log on to the Raspberry Pi with ssh. You'll find the current address by looking at Dashboard::Status::I am ([Maybe this link works](https://niemannross.shinyapps.io/sprinklR_shiny/_w_445cfbd6/#tab-4686-3)). This number may change depending on the whim of the router/dhcp. Here is a screen shot with the current address circled:
+
+![](photos/dashboard-status-ip-highlighted.png)
 
 Get onto the local network, then open a terminal window. A typical log-in looks like this:
 
