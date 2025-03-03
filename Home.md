@@ -2,6 +2,8 @@ This wiki collects everything I know about the irrigation system I built for 180
 
 In brief, here is what you are looking at:
 
+-   [Troubleshooting](troubleshooting).
+
 -   Here are instructions to [change the watering schedule](editWaterByZone).
 
 -   The [power box](Electrical) provides two voltages: 5vdc for the electronics and 24vac for the irrigation valves
