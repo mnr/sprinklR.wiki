@@ -4,7 +4,7 @@ Yep. Sometimes things go wrong. Here's a methodical process to get things write 
 
 ### Power
 
-If there aren't blinkenlights, always check the power first. Look at the bottom of the circuit board, enclosed in the clear plastic jar. It's pictured below, in the center of everything.
+If there aren't blinkenlights, first check the power. To confirm there is power to the irrigation system, look at the bottom of the circuit board, enclosed in the clear plastic jar. It's pictured below, in the center of everything.
 
 ![](photos/mainBoard.jpg)
 
@@ -33,3 +33,15 @@ The first line in the right column is labeled *Last Heartbeat*: followed by a da
 If the heartbeat is out of date, your easiest strategy is to simply **reboot** the system. Turn off the power at the switch box to the right of the system. The green light will go off. Count to ten, then switch it back on. The green light will flicker, then go solid.
 
 The dashboard isn't updated until evening, so you won't see an immediate change in the heartbeat value. Check it tomorrow morning.
+
+Comcast routers come with an app I can run on my phone. Your internet provider may have something similar. This app lists the Raspberry Pi and all information. It should look something like this:
+
+![](photos/comcast_gateway_app.png){width="269"}
+
+### Raspberry Pi Connects, but Drops Out
+
+I noticed that rebooting the Raspberry Pi will get it back online for about a day ( *Last Heartbeat* is only one day past *Last Reboot* ). Repeated reboots do not fix this. The Comcast app (shown above) will show the Raspberry Pi as offline or without an IP address.
+
+I was also unable to log on to the Raspberry Pi. (Logging on to the RPi is discussed on the [Code](Code) page). Either ssh did not get a response, or I was able to ssh, but unable to enter a password.
+
+In my case, Comcast has advanced security that is blocking the Raspberry Pi. *I'm still debugging this problem.*
