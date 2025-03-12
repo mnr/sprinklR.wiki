@@ -36,7 +36,7 @@ The dashboard isn't updated until evening, so you won't see an immediate change 
 
 Comcast routers come with an app I can run on my phone. Your internet provider may have something similar. This app lists the Raspberry Pi and all information. It should look something like this:
 
-![](photos/comcast_gateway_app.png){width="269"}
+![](photos/comcast_gateway_app.png)
 
 ### Raspberry Pi Connects, but Drops Out
 
