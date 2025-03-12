@@ -44,4 +44,6 @@ I noticed that rebooting the Raspberry Pi will get it back online for about a da
 
 I was also unable to log on to the Raspberry Pi. (Logging on to the RPi is discussed on the [Code](Code) page). Either ssh did not get a response, or I was able to ssh, but unable to enter a password.
 
+![](photos/rpi_unabletoconnect.png)
+
 In my case, Comcast has advanced security that is blocking the Raspberry Pi. *I'm still debugging this problem.*
