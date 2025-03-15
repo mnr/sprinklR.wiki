@@ -33,7 +33,9 @@ devtools::install_github("mnr/sprinklR")
 
 `cron` is a linux system command that runs specified programs at specified times. This irrigation system all starts with cron.
 
-I've had problems with dhcp lease expirations and have chosen to use the sledgehammer approach of rebooting once per day and setting cron to run the sprinkler script @reboot.
+I've had problems with dhcp lease expirations and have chosen to use the sledgehammer approach of rebooting once per day (at 20:00) and setting cron to run the sprinkler script at 20:30.
+
+Note that I did not set the program to run at reboot (cron language is @reboot). This way, if you reboot the pi several times, it will still only run once per day instead of each time you power down/up.
 
 NOTE: the following is old code
 
@@ -47,9 +49,9 @@ NOTE: the following is the current code
 
 ``` bash
 # m h  dom mon dow   command
-0 18 * * * /sbin/shutdown -r now
+0 20 * * * /sbin/shutdown -r now
 * * * * * Rscript /home/mnr/sprinklR/inst/manualIrrigation.R
-@reboot Rscript /home/mnr/sprinklR/inst/startup.R
+30 20 * * * Rscript /home/mnr/sprinklR/inst/startup.R
 ```
 
 ## startup.R
