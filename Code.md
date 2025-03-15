@@ -33,15 +33,28 @@ devtools::install_github("mnr/sprinklR")
 
 `cron` is a linux system command that runs specified programs at specified times. This irrigation system all starts with cron.
 
+I've had problems with dhcp lease expirations and have chosen to use the sledgehammer approach of rebooting once per day and setting cron to run the sprinkler script @reboot.
+
+NOTE: the following is old code
+
 ```{bash}
 mnr@raspberrypi:~ $ crontab -l
 0 18 * * * Rscript /home/mnr/sprinklR/inst/startup.R
 * * * * * Rscript /home/mnr/sprinklR/inst/manualIrrigation.R
 ```
 
+NOTE: the following is the current code
+
+``` bash
+# m h  dom mon dow   command
+0 18 * * * /sbin/shutdown -r now
+* * * * * Rscript /home/mnr/sprinklR/inst/manualIrrigation.R
+@reboot Rscript /home/mnr/sprinklR/inst/startup.R
+```
+
 ## startup.R
 
-cron runs this script every day at 18:00. The code for all subroutines can be found in the R folder in this repository.
+~~cron runs this script every day at 18:00.~~ cron runs this code when the system is rebooted. The code for all subroutines can be found in the R folder in this repository.
 
 ```{r}
 # startup script. Runs at boot
