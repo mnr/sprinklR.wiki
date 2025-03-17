@@ -37,26 +37,21 @@ I've had problems with dhcp lease expirations and have chosen to use the sledgeh
 
 Note that I did not set the program to run at reboot (cron language is @reboot). This way, if you reboot the pi several times, it will still only run once per day instead of each time you power down/up.
 
-NOTE: the following is old code
-
-```{bash}
-mnr@raspberrypi:~ $ crontab -l
-0 18 * * * Rscript /home/mnr/sprinklR/inst/startup.R
-* * * * * Rscript /home/mnr/sprinklR/inst/manualIrrigation.R
-```
-
-NOTE: the following is the current code
-
 ``` bash
+# This is setup via crontab -e
 # m h  dom mon dow   command
-0 20 * * * /sbin/shutdown -r now
 * * * * * Rscript /home/mnr/sprinklR/inst/manualIrrigation.R
 30 20 * * * Rscript /home/mnr/sprinklR/inst/startup.R
 ```
 
+``` bash
+# This is setup via sudo crontab -e
+0 20 * * * /sbin/shutdown -r now
+```
+
 ## startup.R
 
-~~cron runs this script every day at 18:00.~~ cron runs this code when the system is rebooted. The code for all subroutines can be found in the R folder in this repository.
+`cron` runs startup.R. The code for all subroutines can be found in the R folder in this repository.
 
 ```{r}
 # startup script. Runs at boot
