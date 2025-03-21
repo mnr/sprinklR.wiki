@@ -51,3 +51,9 @@ The IP address of the Raspberry Pi. Useful for ssh
 ### Day of Year
 
 Today's day of year. January 1st is the first day of the year. December 31st is the 365th (or 366th on leap years.
+
+## Editing the dashboard code
+
+The dashboard code is an "R" shiny project. You'll find it at <https://shinyapps.io>. You'll need my account and password.
+
+The actual code is located at <https://github.com/mnr/sprinklR/tree/main/inst/sprinklR%20shiny> .
