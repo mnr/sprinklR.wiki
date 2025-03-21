@@ -205,7 +205,7 @@ conv_mm_to_duration <- function(mmOfWater) {
 
 ## update_waterbyzone.R
 
-``` r
+```{r}
 # update waterbyzone with current forecast
 
 #' update waterByZone with current forecast
