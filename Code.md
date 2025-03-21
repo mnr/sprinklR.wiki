@@ -41,12 +41,12 @@ Note that I did not set the program to run at reboot (cron language is @reboot).
 # This is setup via crontab -e
 # m h  dom mon dow   command
 * * * * * Rscript /home/mnr/sprinklR/inst/manualIrrigation.R
-30 20 * * * Rscript /home/mnr/sprinklR/inst/startup.R
 ```
 
 ``` bash
 # This is setup via sudo crontab -e
 0 20 * * * /sbin/shutdown -r now
+30 20 * * * Rscript /home/mnr/sprinklR/inst/startup.R
 ```
 
 ## startup.R
