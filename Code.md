@@ -403,6 +403,54 @@ while (rpi_get(zoneToPin[2])) {
 }
 ```
 
+## send_heartbeat.R
+
+```{r}
+#' Send_heartbeat
+#'
+#' Let the web page know we are alive and working
+#'
+#' @param waterByZone A copy of the waterByZone matrix
+#'
+#' @return void
+#' @export
+#'
+#' @examples
+#'
+send_heartbeat <- function(waterByZone) {
+  # get ip address
+  theIPaddress <- system("hostname -I", intern = TRUE) |>
+    strsplit(" ") |>
+    unlist() |>
+    (\(x) {x[1]})()
+
+  # get uptime
+  reboot_datetime <- system("uptime -s", intern = TRUE)
+
+  # retrieve the log file
+  sprinklR_logfile <- tail(read.delim("/home/mnr/sprinklR/sprinklR_log.txt", header=FALSE), n = 25)
+
+  http_request <- request("https://niemannross.com") |>
+    req_url_path_append("sprinklR") |>
+    req_url_path_append("heartbeat.php") |>
+    req_body_json(list(iam = theIPaddress,
+                       last_reboot = reboot_datetime,
+                       wbz_rainfall = waterByZone["rainfall",],
+                       wbz_NeededZone1 = waterByZone["neededInFront",],
+                       wbz_NeededZone2 = waterByZone["neededInRear",],
+                       wbz_WateredZone1 = waterByZone["wateredInFront",],
+                       wbz_WateredZone2 = waterByZone["wateredInRear",],
+                       wbz_SecondsWateredZone1 = waterByZone["secondsWateredInFront",],
+                       wbz_SecondsWateredZone2 = waterByZone["secondsWateredInRear",],
+                       wbz_evapotranspiration = waterByZone["evapotranspiration",],
+                       logfile = sprinklR_logfile
+                       ),
+                  digits = 4)
+
+  http_response <- req_perform(http_request)
+}
+```
+
 ## heartbeat.php
 
 This is located at <http://niemannross.com/sprinklR/heartbeat.php> and is called by `send_heartbeat(waterByZone)`. heartbeat.php accepts a copy of the current `waterByZone` data object in json format. It then adds a "modified" day/time to the data, then stores it to [`heartbeat_data.json`](https://niemannross.com/sprinklR/heartbeat_data.json), which is used by the [dashboard](Dashboard).
@@ -414,21 +462,29 @@ This is located at <http://niemannross.com/sprinklR/heartbeat.php> and is called
   $json = file_get_contents('php://input');
 
   // check for valid json input
-  if (isset($json['wbz_rainfall'])) {
+  $json_tmp = json_decode($json, true) ;
+
+  if ( isset($json_tmp["wbz_rainfall"]) ) {
 
     // add dateTime to json
-    $json_tmp = json_decode($json, true) ;
-    $json_tmp['modified'] = date("Y-m-d H:i:s") ;
+    $dt = new DateTime("now", new DateTimeZone('America/Los_Angeles'));
+    $dtf = $dt->format("Y-m-d H:i:s") ;
+    $json_tmp['modified'] = $dtf ;
+    //$json_tmp['modified'] = date("Y-m-d H:i:s") ;
     $json = json_encode($json_tmp) ;
 
     // save to a local file
     $fp = fopen("heartbeat_data.json", "w") ;
     fwrite($fp, $json) ;
     fclose($fp);
+  } else {
+      print("Please don't ping this page");
   }
 
   exit();
 ?>
+
+
 
 
 
