@@ -18,6 +18,42 @@ Still no green light? Have you checked the fuse box?
 
 Try plugging a light into the system junction box (on the right of the above picture). Is there power to that outlet. If no, you still don't have power somehow.
 
+### New Internet
+
+Setting up new internet or changing providers will require that you log the Raspberry Pi Irrigation into the new router, etc.
+
+There are two ways to do this: If the old network still exists, or if the old network is gone.
+
+#### If the old network still exists:
+
+#### If the old network is gone:
+
+Oh boy, is this a pain in the ass. You will need to lug a monitor and keyboard down to the Raspberry Pi, find all the proper connectors to connect HDMI and USB to a Raspberry Pi Zero, then log on. That's a big deal. When you've accomplished that...
+
+1.  log into the Raspberry Pi. User: mnr, pass: rnm
+
+2.  sudo raspi-config
+
+3.  Use system settings:network settings to enter the new network SSID and password
+
+4.  save, exit, logout, then turn off the power to the RPi. Give it a minute, then restart.
+
+5.  If it is still reticent, you may have to `sudo nano /etc/wpa_supplicant/wpa_supplicant.conf`It should look like this. If the old network is still there, delete it.
+
+    ``` c
+    ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+    update_config=1
+    country=US
+      
+    network={
+        ssid="<YOUR NETWORK NAME>"
+        psk="<YOUR NETWORK PASSWORD>"
+        key_mgmt=WPA-PSK
+    }
+    ```
+
+6.  Save and gracefully exit. Logout, reboot.
+
 ### Missing Heartbeat
 
 Open the irrigation system [dashboard](Dashboard). You should be able to see the live version by pointing a browser at <https://niemannross.com/sprinklR> . That will then bounce over to <https://niemannross.shinyapps.io/sprinklR_shiny/> If that isn't happening, have you checked <https://niemannross.com>? It's not essential for the system to work, but there is something askew. The dashboard is actually hosted at <https://www.shinyapps.io/>
@@ -46,4 +82,8 @@ I was also unable to log on to the Raspberry Pi. (Logging on to the RPi is discu
 
 ![](photos/rpi_unabletoconnect.png)
 
-In my case, Comcast has advanced security that is blocking the Raspberry Pi. *I'm still debugging this problem.*
+In my case, Comcast has advanced security that is blocking the Raspberry Pi.
+
+In my case, the problem turned out to be a wifi repeater that was incompatible with a new xfinity router. I unplugged the router and the immediate problem disappeared.
+
+I still experience a DHCP lease timeout. To fix that, I `sudo crontab -e` and set a reboot to happen ever two days.
