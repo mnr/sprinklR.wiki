@@ -18,6 +18,36 @@ Still no green light? Have you checked the fuse box?
 
 Try plugging a light into the system junction box (on the right of the above picture). Is there power to that outlet. If no, you still don't have power somehow.
 
+### Low Pressure or Restricted Flow
+
+You can probably fix this with two maintenance tasks:
+
+#### Clean the water filter
+
+You'll find videos by searching for "*how to clean an irrigation filter*." The water filter is that black "Y" looking thing between the water inlet and the two valves. There is a filter basket inside to collect grunge. Cleaning it is easy:
+
+1.  Turn off the water to the irrigation system. There is a shut-off inconveniently located under the sink.
+
+2.  Twist off the basket cover. You may have to use a pliers
+
+3.  Inside, you'll find a wire basket. Use a toothbrush to scrub the inside and outside. It is typically covered in a thin green scum.
+
+4.  Reassemble. You may want to refresh the thread tape to avoid drips.
+
+#### Clean the Valves
+
+There are no flow control adjustments on either valve, you'll need to clean them. There are currently two valves from different manufacturers; orbit and ??
+
+##### Front system, valve points up
+
+Search for "how to clean an orbit jar top valve."
+
+This is an Orbit "jar-top" valve. It opens just like a mason jar. Turn off the water, open up the ring, then clean out all of the little holes in the diaphragms with a toothbrush. Reassemble, taking care to place the spring on the correct side of the valve. If you turn on the water and it immediately starts to flow, then you have placed the spring on the wrong side.
+
+##### Rear system, valve is horizontal
+
+I'll write more when I have to clean this valve.
+
 ### New Internet
 
 Setting up new internet or changing providers will require that you log the Raspberry Pi Irrigation into the new router, etc.
@@ -25,6 +55,8 @@ Setting up new internet or changing providers will require that you log the Rasp
 There are two ways to do this: If the old network still exists, or if the old network is gone.
 
 #### If the old network still exists:
+
+I should document this. Sorry...
 
 #### If the old network is gone:
 
@@ -44,7 +76,7 @@ Oh boy, is this a pain in the ass. You will need to lug a monitor and keyboard d
     ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
     update_config=1
     country=US
-      
+
     network={
         ssid="<YOUR NETWORK NAME>"
         psk="<YOUR NETWORK PASSWORD>"
