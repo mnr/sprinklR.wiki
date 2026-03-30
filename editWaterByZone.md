@@ -9,12 +9,14 @@ This system uses a file named `waterByZone.RDS` to determine when to water and b
 ``` bash
 mnr@raspberrypi:~/sprinklR $ pwd
 /home/mnr/sprinklR
+# if not, try this...
+mnr@raspberrypi:cd sprinklR
 ```
 
 3.  Use a text editor (nano is a good choice) to edit `R/edit_waterbyzone.R`. **Do Not Change** `update_waterbyzone.R` !! This is used by the main routine to add daily updates to waterByZone.
 
 ```         
-mnr@raspberrypi:~ $ nano update_waterByZone.R
+mnr@raspberrypi:~ $ nano R/edit_waterByZone.R
 ```
 
 3.  This will display the following code (I've removed the roxygen notes):
@@ -45,14 +47,19 @@ The system will not water before last frost (`last_frost`) and will not water af
 
 Change these dates to whatever is currently accurate. I have used [Almanac](https://www.almanac.com/gardening/frostdates/OR/Portland) but there are others.
 
+I have also read that watering doesn't need to start until the ground dries out. In Oregon, this is about mid-May, so I've adjusted the *last_frost* date...
+
 Edit these two lines with the proper dates *in the correct format*:
 
 ``` r
     last_frost <- as.POSIXlt("2024-03-15")$yday + 1 # March 15
+    last_frost <- as.POSIXlt("2024-05-15")$yday + 1 # tweak to wait for ground drying out.
     first_frost <- as.POSIXlt("2024-11-01")$yday + 1 # November 1
 ```
 
 Then save your changes. In nano, use `control-O`.
+
+Follow up with `control-x` to exit nano
 
 ### Daily Amount To Water
 
