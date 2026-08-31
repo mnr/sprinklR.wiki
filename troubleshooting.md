@@ -88,6 +88,8 @@ Oh boy, is this a pain in the ass. You will need to lug a monitor and keyboard d
 
 ### Missing Heartbeat
 
+This might be caused by a bad network connection or a corrupted SD Card. See below to create a new SD card.
+
 Open the irrigation system [dashboard](Dashboard). You should be able to see the live version by pointing a browser at <https://niemannross.com/sprinklR> . That will then bounce over to <https://niemannross.shinyapps.io/sprinklR_shiny/> If that isn't happening, have you checked <https://niemannross.com>? It's not essential for the system to work, but there is something askew. The dashboard is actually hosted at <https://www.shinyapps.io/>
 
 There are four tabs: *MM of Water*, *Seconds*, *Status*, and *Raw Data*. Click on the *Status* tab - looks like the following
@@ -119,3 +121,17 @@ In my case, Comcast has advanced security that is blocking the Raspberry Pi.
 In my case, the problem turned out to be a wifi repeater that was incompatible with a new xfinity router. I unplugged the router and the immediate problem disappeared.
 
 I still experience a DHCP lease timeout. To fix that, I `sudo crontab -e` and set a reboot to happen ever two days.
+
+### Corrupted SD Card
+
+So sorry, but looks like you'll need to rebuild the card. Don't worry, this will happen every other year or so. SD cards just don't last. To build a new card, follow the instructions at the beginning of the [code](Code) section.
+
+Before you swap out cards, download a file from the existing card. If you are still able to connect to it over the internet, do so. Download the following file:
+
+- \~/sprinklR/waterByZone.RDS
+
+*If you are still using ssh*: Use SCP. Log out of ssh, then use this command.
+
+```         
+scp mnr@192.168.0.11:/home/mnr/sprinklR/waterByZone.RDS /Users/mnr/Downloads/waterByZone.RDS      
+```
