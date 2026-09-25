@@ -49,9 +49,9 @@ Quit R, then create the following directories and files:
 mkdir sprinklR
 ```
 
-If you are rebuilding an existing system (for example: a new SD card) this is a good time to copy over your backup of `/home/mnr/sprinklR/waterByZone.RDS` . The easy way to do this is to copy that file to the /boot drive of the sd card being placed in the RPi. As mentioned above, this file (and the sprinklR code, if you copied that from github) will show up under /boot/firmware.
+If you are rebuilding an existing system (for example: a new SD card) this is a good time to copy over your backup of `/home/mnr/sprinklR/waterByZone.RDS` . The easy way to do this is to copy that file to the /boot drive of the sd card being placed in the RPi. As mentioned above, this file (and the sprinklR code, if you copied that from github) will show up under `/boot/firmware`.
 
-Copy these files from /boot/firmware to mnr/sprinklR
+Copy these files from `/boot/firmware` to `mnr/sprinklR`
 
 - waterByZone.RDS (if you copied the working version from the old card, you'll have up-to-date records)
 
